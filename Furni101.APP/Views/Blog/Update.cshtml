@@ -1,0 +1,40 @@
+﻿@model Furni101.APP.Models.Blog
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+@{
+    ViewData["Title"] = "Blog Redaktə Et";
+}
+
+<div class="container my-5">
+    <h2>Blog Redaktə Et</h2>
+    <form asp-action="Update" method="post">
+        <input type="hidden" asp-for="Id" />
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label>İşçi Seçin</label>
+            <select asp-for="employeId" asp-items="@(new SelectList(ViewBag.Employees, "Id", "Name"))" class="form-control">
+                <option value="">Seçin</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageUrl" class="form-label">Şəkil URL</label>
+            <input asp-for="ImageUrl" class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Yadda saxla</button>
+        <a asp-action="Index" class="btn btn-secondary">Geri</a>
+    </form>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

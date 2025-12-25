@@ -1,0 +1,30 @@
+﻿@model Furni101.APP.Models.Blog
+@using Microsoft.AspNetCore.Mvc.Rendering
+
+<div class="container my-5">
+    <h2>Yeni Blog Əlavə Et</h2>
+    <form asp-action="Create" method="post">
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+
+        <div class="mb-3">
+            <label>İşçi Seçin</label>
+            <select asp-for="employeId" class="form-control">
+                <option value="">Seçin</option>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ImageUrl" class="form-label">Şəkil URL</label>
+            <input asp-for="ImageUrl" class="form-control" placeholder="blog-image.jpg" />
+        </div>
+
+        <button type="submit" class="btn btn-success">Yarat</button>
+        <a asp-action="Index" class="btn btn-secondary">Geri</a>
+    </form>
+</div>
+

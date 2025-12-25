@@ -1,0 +1,37 @@
+﻿@model List<Furni101.APP.Models.Blog>
+@using Furni101.APP.Models
+
+@{
+    ViewData["Title"] = "Bloglar";
+}
+
+<h2>Bloglar</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Yeni Blog Əlavə Et</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Başlıq</th>
+            <th>İşçi</th>
+            <th>Tarix</th>
+            <th>Əməliyyatlar</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var blog in Model)
+        {
+            <tr>
+                <td>@blog.Title</td>
+                <td>@blog.employeId</td>
+                <td>@blog.postDate.ToString("dd.MM.yyyy")</td>
+                <td>
+                    <a asp-action="Update" asp-route-id="@blog.Id" class="btn btn-sm btn-warning">Update</a>
+                    <a asp-action="Delete" asp-route-id="@blog.Id" class="btn btn-sm btn-danger" onclick="return confirm('Silmək istədiyinizə əminsiniz?');">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
